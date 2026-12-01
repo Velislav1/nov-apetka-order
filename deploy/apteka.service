@@ -1,0 +1,23 @@
+# systemd услуга: сървърът тръгва сам при пускане на машината и се рестартира при срив.
+# Копира се в /etc/systemd/system/apteka.service (виж README).
+[Unit]
+Description=Zayavki za apteki (PocketBase)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apteka
+Group=apteka
+WorkingDirectory=/opt/apteka
+# Тайният токен за командния център (APTEKA_HEALTH_TOKEN=...) – файлът се чете само от root.
+EnvironmentFile=/opt/apteka/.env
+# Заменете ZAYAVKI.EXAMPLE.BG с вашия домейн – PocketBase сам взима HTTPS сертификат (Let's Encrypt).
+ExecStart=/opt/apteka/pocketbase serve ZAYAVKI.EXAMPLE.BG --dir=/opt/apteka/pb_data --hooksDir=/opt/apteka/pb_hooks --migrationsDir=/opt/apteka/pb_migrations --publicDir=/opt/apteka/pb_public
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always
+RestartSec=5
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

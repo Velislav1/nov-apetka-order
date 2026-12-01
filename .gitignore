@@ -1,0 +1,14 @@
+# базата и архивите – никога в git (лични данни на пациенти)
+pb_data/
+*.db
+*.db-shm
+*.db-wal
+backups/
+# изтеглени архиви и експорти
+zayavki-arhiv-*.json
+*.csv
+# самият сървър се сваля отделно
+pocketbase
+pocketbase.exe
+*.zip
+node_modules/
