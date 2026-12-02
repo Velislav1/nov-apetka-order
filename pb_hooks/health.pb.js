@@ -4,6 +4,16 @@
 onBootstrap((e) => {
   e.next();
   $app.store().set("aptekaStarted", new Date().toISOString());
+  // Зад прокси (Railway и др.): истинският адрес на клиента е в заглавие – важно за защитата от налучкване на пароли.
+  const hdr = ($os.getenv("PB_TRUSTED_PROXY_HEADERS") || "").split(",").map(s => s.trim()).filter(Boolean);
+  if (hdr.length) {
+    const st = $app.settings();
+    if (JSON.stringify(st.trustedProxy.headers) !== JSON.stringify(hdr)) {
+      st.trustedProxy.headers = hdr;
+      st.trustedProxy.useLeftmostIP = false;
+      $app.save(st);
+    }
+  }
 });
 
 // Всяка неочаквана грешка в /api/apteka/* се записва: в коя аптека, при кого, кой адрес.
