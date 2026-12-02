@@ -3,7 +3,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 title Демо – Заявки за аптеки
 if not exist "pocketbase.exe" (
-  echo Разархивирам сървъра (само първия път)...
+  echo Разархивирам сървъра - само първия път...
   powershell -NoProfile -Command "Expand-Archive -Force 'pocketbase-windows.zip' '.'"
 )
 if not exist "demo_data\data.db" (
